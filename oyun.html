@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Renk Oyunu</title>
+</head>
+<body onLoad="oyunGüncelle()">
+    <div id="game">
+        <div id="hucre1" onClick="tikKontrol(1)" class="Kırmızı"></div>
+        <div id="hucre2" onClick="tikKontrol(2)" class="Mavi"></div>
+        <div id="hucre3" onClick="tikKontrol(3)" class="Sarı"></div>
+        <div id="hucre4" onClick="tikKontrol(4)" class="Yeşil"></div>
+        <div id="puan">0 Puan</div>
+        <button id="reset-button" style="margin-top: 20px; padding: 10px 20px; font-size: 16px; cursor: pointer;">Sıfırla</button>
+    </div>
+
+    <style>
+        * {margin:0px; padding:0px;}
+        body {font-family:"Open Sans", sans-serif;}
+
+        #game { width:408px; margin:auto; margin-top:50px; text-align: center;}
+        #game div {width:200px; height:200px; float:left; border:2px solid #fff;}
+        
+        .Kırmızı {background:#E26464}
+        .Mavi {background:#66ADE3}
+        .Sarı {background:#E2DE64}
+        .Yeşil {background:#86E264}
+        #puan { font-size:20px; padding-left:180px; padding-top:20px;}
+    </style>
+
+    <script>
+        var hucre = [];
+        var puan = 0;
+        var dogruHucreID = 0;
+
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min)) + min;
+        }
+
+        function renkKodu(renkID) {
+            if (renkID == 1) { return "#E26464"; } else
+            if (renkID == 2) { return "#66ADE3"; } else
+            if (renkID == 3) { return "#E2DE64"; } else
+            if (renkID == 4) { return "#86E264"; }
+        }
+
+        function renkDeğiştir(hucreID, renk) {
+            hucre[hucreID] = renk;
+
+            document.getElementById("hucre" + hucreID).style.background = renkKodu(renk);
+        }
+
+        function oyunGüncelle() {
+            document.getElementById("puan").innerHTML = puan + " Puan";
+
+            var random1 = getRandomInt(1, 5);
+            var random2 = getRandomInt(1, 5);
+
+            while (random1 == random2) {
+                random2 = getRandomInt(1, 5);
+            }
+
+            for (var i = 1; i <= 4; i++) {
+                renkDeğiştir(i, random1);
+            }
+
+            var randomHucre = getRandomInt(1, 5);
+            renkDeğiştir(randomHucre, random2);
+            dogruHucreID = randomHucre; 
+        }
+
+        function tikKontrol(hucreID) {
+            if (hucreID == dogruHucreID) {
+                puan = puan + 10;
+            } else {
+                if (puan >= 20) {
+                    puan = puan - 20;
+                } else {
+                    puan = 0;
+                }
+            }
+            oyunGüncelle();
+        }
+
+        function oyunuSıfırla() {
+            puan = 0;
+            oyunGüncelle();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const resetButton = document.getElementById('reset-button');
+            resetButton.addEventListener('click', oyunuSıfırla);
+        });
+    </script>
+</body>
+</html>
